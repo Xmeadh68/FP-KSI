@@ -252,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <section class="card" aria-labelledby="t2" aria-live="polite">
-<div class="ttl" id="t2"><i>2</i>Jawaban utama</div>
+<div class="ttl" id="t2"><i>2</i>Jawaban utama (hasil GA/SA)</div>
 <div class="empty" id="empty">Menyiapkan aplikasi…</div>
 <div id="out" class="colstack" hidden>
 <div class="big" id="bigCard"></div>
@@ -263,9 +263,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <section class="card" aria-labelledby="t3">
-<div class="ttl" id="t3"><i>3</i>Rekomendasi jumlah kelompok</div>
-<p class="small muted" style="font-weight:400">Makin tinggi batang, makin jelas pemisahan antarkelompok untuk k tersebut.</p>
-<div id="pScore" class="plot" style="height:260px" role="img" aria-label="Skor kecocokan untuk setiap jumlah kelompok"></div>
+<div class="ttl" id="t3"><i>3</i>Bukti &amp; alternatif k</div>
+<p class="small muted" style="font-weight:400">Pembanding klasik: skor K-Means biasa (Silhouette sweep) untuk setiap k. Makin tinggi batang, makin jelas pemisahan antarkelompok.</p>
+<div id="pScore" class="plot" style="height:300px;margin:6px 0 22px" role="img" aria-label="Skor kecocokan untuk setiap jumlah kelompok"></div>
 <div id="opts"></div>
 </section>
 </div>
@@ -503,7 +503,7 @@ function show() {
 
   $("#empty").hidden = true; $("#out").hidden = false; unlock();
   $("#bigCard").innerHTML = `<div class="num">${kRek}<small>KELOMPOK</small></div><div><h2>Data ${esc(d.nama)} paling cocok dibagi menjadi ${kRek} kelompok${nMini ? " utama" : ""}.</h2>
-    <p>${nMini ? `Ada juga ${nMini} kelompok sangat kecil (${isMini.map((m, h) => m ? sz[h] : null).filter(v => v != null).join(" dan ")} sampel) yang sebaiknya dicek terpisah. ` : ""}Skor kecocokan ${f(S)}: ${kuat}.</p>
+    <p>${nMini ? `Ada juga ${nMini} kelompok sangat kecil (${isMini.map((m, h) => m ? sz[h] : null).filter(v => v != null).join(" dan ")} sampel) yang sebaiknya dicek terpisah. ` : ""}${nMini ? `Skor kecocokan solusi ${cur.m.alg} (${c.k} kelompok termasuk ${nMini} kelompok kecil): ${f(S)}, ${kuat}.` : `Skor kecocokan ${f(S)}: ${kuat}.`}</p>
     <span class="pill" style="background:${yc}">${yk}</span></div>`;
   const big = order.filter(h => !isMini[h])[0];
   $("#facts").innerHTML = [[n.toLocaleString("id-ID"), "sampel"], [res.p, "variabel"], [pct(sz[big] / n), "kelompok terbesar"], [f(res.seconds, 1) + " d", "waktu hitung"]]
@@ -517,7 +517,7 @@ function show() {
   const ks = kl.ks, sil = kl.sil;
   plot("pScore", [{ type: "bar", x: ks, y: sil, marker: { color: ks.map(k => k === kRek ? "#e8ad12" : k === c.k && nMini ? "#8fb5f5" : "#c9dcfb") },
     text: sil.map(v => f(v)), textposition: "outside", hovertemplate: "%{x} kelompok: skor %{y:.3f}<extra></extra>" }],
-    { margin: { t: 10, l: 50, r: 8, b: 44 }, xaxis: { title: { text: "jumlah kelompok" }, dtick: ks.length > 14 ? 2 : 1 }, yaxis: { title: { text: "skor (Silhouette)" }, range: [0, Math.max(...sil) * 1.25] } });
+    { margin: { t: 14, l: 50, r: 8, b: 50 }, xaxis: { title: { text: "jumlah kelompok (K-Means biasa)" }, dtick: ks.length > 14 ? 2 : 1 }, yaxis: { title: { text: "skor (Silhouette)" }, range: [0, Math.max(...sil) * 1.25] } });
   const alt = [];
   if (nMini) alt.push([c.k, `Kalau kelompok kecil ikut dihitung, ada ${c.k} kelompok. Skornya sedikit lebih tinggi, tetapi ${nMini} kelompok hanya berisi beberapa sampel di perbatasan.`]);
   others.filter(o => o[1] !== kRek && !alt.some(a => a[0] === o[1])).forEach(o => alt.push([o[1], `Cara ${o[0]} menyarankan ${o[1]} kelompok.`]));

@@ -558,12 +558,12 @@ if menu == "Penentuan k":
         tampil_live(R["xs"], R["sil"], R["ks"], R["Kmax"], R["budget"])
     with k2:
         with kartu():
-            html('<div class="ttl"><i>2</i>Jawaban utama</div>')
+            html('<div class="ttl"><i>2</i>Jawaban utama (hasil GA/SA)</div>')
             kecil = (f"Ada juga {n_mini} kelompok sangat kecil ({' dan '.join(str(sz[h]) for h in range(k) if is_mini[h])} "
                      "sampel) yang sebaiknya dicek terpisah. ") if n_mini else ""
             html(f'<div class="big"><div class="num">{k_rek}<small>KELOMPOK</small></div><div>'
                  f'<h3>Data {d["nama"]} paling cocok dibagi menjadi {k_rek} kelompok{" utama" if n_mini else ""}.</h3>'
-                 f'<p>{kecil}Skor kecocokan {f(S)}: {kuat}.</p><span class="pill" style="background:{yc}">{yk}</span></div></div>')
+                 f'<p>{kecil}' + (f'Skor kecocokan solusi {R["alg"]} ({k} kelompok termasuk {n_mini} kelompok kecil): {f(S)}, {kuat}.' if n_mini else f'Skor kecocokan {f(S)}: {kuat}.') + f'</p><span class="pill" style="background:{yc}">{yk}</span></div></div>')
             a_, b_ = st.columns(2)
             a_.metric("Sampel", f"{n:,}".replace(",", "."))
             b_.metric("Variabel", d["X"].shape[1])
@@ -580,17 +580,19 @@ if menu == "Penentuan k":
                  f'Dicoba {R["Kmax"] - 1} kemungkinan jumlah kelompok (2 sampai {R["Kmax"]}).</p>')
     with k3:
         with kartu():
-            html('<div class="ttl"><i>3</i>Rekomendasi jumlah kelompok</div>'
-                 '<p class="muted n400">Makin tinggi batang, makin jelas pemisahan antarkelompok untuk k tersebut.</p>')
+            html('<div class="ttl"><i>3</i>Bukti &amp; alternatif k</div>'
+                 '<p class="muted n400">Pembanding klasik: skor K-Means biasa (Silhouette sweep) untuk setiap k. '
+                 'Makin tinggi batang, makin jelas pemisahan antarkelompok.</p>')
             ksw, sw = kl["ks"], kl["silhouette"]
             fig = go.Figure(go.Bar(x=ksw, y=sw, text=[f(v) for v in sw], textposition="outside",
                                    marker_color=[GOLD if kk == k_rek else "#8fb5f5" if (kk == k and n_mini) else "#c9dcfb" for kk in ksw],
                                    hovertemplate="%{x} kelompok: skor %{y:.3f}<extra></extra>"))
-            fig.update_layout(height=270, margin=dict(t=10, l=48, r=8, b=44), font=dict(family=FONT, size=12),
-                              xaxis=dict(title="jumlah kelompok", dtick=2 if len(ksw) > 14 else 1),
+            fig.update_layout(height=310, margin=dict(t=14, l=48, r=8, b=50), font=dict(family=FONT, size=12),
+                              xaxis=dict(title="jumlah kelompok (K-Means biasa)", dtick=2 if len(ksw) > 14 else 1),
                               yaxis=dict(title="skor (Silhouette)", range=[0, max(sw) * 1.25], gridcolor="#e6edf9"),
                               paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+            html('<div style="height:14px"></div>')       # jarak antara grafik dan kartu rekomendasi
             dukung = [o[0] for o in others if o[1] == k_rek]
             h_ = (f'<div class="opt main"><div class="kk">{k_rek}</div><div><b>Rekomendasi: {k_rek} kelompok</b><br>'
                   f'<span class="muted n400">{"Didukung " + str(agree) + " dari " + str(len(others)) + " cara klasik (" + ", ".join(dukung) + ")." if agree else "Berbeda dengan cara klasik; periksa ciri kelompok sebelum dipakai."}</span></div></div>')
