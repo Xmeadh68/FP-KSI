@@ -1,0 +1,9 @@
+[theme]
+primaryColor = "#0b2f75"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f5fb"
+textColor = "#10203f"
+font = "serif"
+
+[server]
+maxUploadSize = 20
