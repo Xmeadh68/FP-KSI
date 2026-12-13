@@ -1,0 +1,7 @@
+# keluaran notebook dan berkas sementara
+hasil/
+notebook/hasil/
+data_benchmark/
+notebook/data_benchmark/
+__pycache__/
+.ipynb_checkpoints/
