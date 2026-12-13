@@ -299,7 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 </main>
 
-<footer><div class="wrap"><span>ClusterEvolve · Proyek Akhir Komputasi Statistika Intensif, Magister Statistika ITS</span><span>Agustina Dwi Hartati (3006252007) · Dosen pengampu Dr. Irhamah, S.Si., M.Si.</span></div></footer>
+<footer><div class="wrap"><span>ClusterEvolve · Proyek Akhir Komputasi Statistika Intensif, Magister Statistika ITS</span><span>Agustina Dwi Hartati (6003252007) · Dosen pengampu Dr. Irhamah, S.Si., M.Si.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <script src="engine.js"></script>
@@ -309,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  * Menu: Beranda | Penentuan k | Kenali kelompok | Kesimpulan & unduh (berpindah lewat #hash).
  * Alur: pilih data -> (z-score) -> mesin GA/SA di Web Worker -> jawaban utama, rekomendasi k,
  *       ciri setiap kelompok, peta sebaran, kesimpulan, catatan, unduh.
- * Penyusun: Agustina Dwi Hartati (3006252007) · Dosen pengampu: Dr. Irhamah, S.Si., M.Si.
+ * Penyusun: Agustina Dwi Hartati (6003252007) · Dosen pengampu: Dr. Irhamah, S.Si., M.Si.
  * ========================================================================== */
 {
 // ---------- utilitas ----------
@@ -394,7 +394,7 @@ function labSel() {
 // data aktif: {X, y, labNames, cols, nama, real}
 function getData() {
   if (src === "wine") return { X: WINE.rows, y: WINE.y, labNames: ["Kultivar 1", "Kultivar 2", "Kultivar 3"], cols: WINE.cols, nama: "anggur (Wine)", real: true };
-  // data simulasi & benchmark dibaca dari data/contoh.json (dibuat dari notebook, sama dengan versi Streamlit)
+  // data simulasi & benchmark dibaca dari contoh.json (dibangkitkan dengan kode notebook, seed 2026)
   if (src === "sim" || src === "bench") { const g = src === "sim" ? CONTOH.simulasi : CONTOH.benchmark, s = $(src === "sim" ? "#inSc" : "#inBm").value, d = g[s];
     return { X: d.X, y: d.y, labNames: Array.from({ length: d.k_asli }, (_, i) => "Kelompok asli " + (i + 1)), cols: d.cols,
       nama: src === "sim" ? "simulasi: " + d.judul.toLowerCase() : "benchmark SIPU " + s.replace("SIPU-", ""), real: false }; }
